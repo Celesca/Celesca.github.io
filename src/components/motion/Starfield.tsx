@@ -65,6 +65,91 @@ function buildStars(count: number) {
   return data;
 }
 
+/** Compiles the sky program and runs it. Returns a cleanup function. */
+function initSky(canvas: HTMLCanvasElement, reduced: boolean): () => void {
+  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
+  if (!gl) return () => {}; // CSS sky remains
+
+  const prog = gl.createProgram()!;
+  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return () => {};
+  gl.useProgram(prog);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  const count = window.innerWidth < 768 ? 420 : 1100;
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, buildStars(count), gl.STATIC_DRAW);
+  const stride = 5 * 4;
+  const attr = (name: string, size: number, offset: number) => {
+    const loc = gl.getAttribLocation(prog, name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset * 4);
+  };
+  attr("aPos", 2, 0);
+  attr("aSize", 1, 2);
+  attr("aDepth", 1, 3);
+  attr("aPhase", 1, 4);
+
+  const u = (n: string) => gl.getUniformLocation(prog, n);
+  const uScroll = u("uScroll"), uTime = u("uTime"), uView = u("uView"), uDpr = u("uDpr");
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+  const resize = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uView, w, h);
+    gl.uniform1f(uDpr, dpr);
+  };
+
+  const draw = (t: number) => {
+    gl.uniform1f(uScroll, window.scrollY);
+    gl.uniform1f(uTime, reduced ? 0 : t / 1000);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, count);
+  };
+
+  let raf = 0;
+  const loop = (t: number) => {
+    draw(t);
+    raf = requestAnimationFrame(loop);
+  };
+  const start = () => {
+    if (!reduced && !raf) raf = requestAnimationFrame(loop);
+  };
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  const onVisibility = () => (document.hidden ? stop() : start());
+  const onResize = () => {
+    resize();
+    if (reduced) draw(0);
+  };
+
+  resize();
+  draw(0);
+  canvas.style.opacity = "1";
+  start();
+  window.addEventListener("resize", onResize);
+  document.addEventListener("visibilitychange", onVisibility);
+  if (reduced) window.addEventListener("scroll", onResize, { passive: true });
+
+  return () => {
+    stop();
+    window.removeEventListener("resize", onResize);
+    window.removeEventListener("scroll", onResize);
+    document.removeEventListener("visibilitychange", onVisibility);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  };
+}
+
 /** Fixed full-viewport night sky. Decorative: hidden from assistive tech and never intercepts input. */
 export function Starfield() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -72,85 +157,17 @@ export function Starfield() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
-    if (!canvas || !gl) return; // CSS sky remains
-
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    const count = window.innerWidth < 768 ? 420 : 1100;
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, buildStars(count), gl.STATIC_DRAW);
-    const stride = 5 * 4;
-    const attr = (name: string, size: number, offset: number) => {
-      const loc = gl.getAttribLocation(prog, name);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset * 4);
-    };
-    attr("aPos", 2, 0);
-    attr("aSize", 1, 2);
-    attr("aDepth", 1, 3);
-    attr("aPhase", 1, 4);
-
-    const u = (n: string) => gl.getUniformLocation(prog, n);
-    const uScroll = u("uScroll"), uTime = u("uTime"), uView = u("uView"), uDpr = u("uDpr");
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
-    const resize = () => {
-      const w = window.innerWidth, h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(uView, w, h);
-      gl.uniform1f(uDpr, dpr);
-    };
-
-    const draw = (t: number) => {
-      gl.uniform1f(uScroll, window.scrollY);
-      gl.uniform1f(uTime, reduced ? 0 : t / 1000);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.POINTS, 0, count);
-    };
-
-    let raf = 0;
-    const loop = (t: number) => {
-      draw(t);
-      raf = requestAnimationFrame(loop);
-    };
-    const start = () => {
-      if (!reduced && !raf) raf = requestAnimationFrame(loop);
-    };
-    const stop = () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
-    };
-    const onVisibility = () => (document.hidden ? stop() : start());
-    const onResize = () => {
-      resize();
-      if (reduced) draw(0);
-    };
-
-    resize();
-    draw(0);
-    start();
-    window.addEventListener("resize", onResize);
-    document.addEventListener("visibilitychange", onVisibility);
-    if (reduced) window.addEventListener("scroll", onResize, { passive: true });
-
+    if (!canvas) return;
+    let cleanup = () => {};
+    // Shader compile + first draw wait for an idle moment so they never block first interaction.
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const handle = hasIdle
+      ? window.requestIdleCallback(() => { cleanup = initSky(canvas, reduced); }, { timeout: 2500 })
+      : window.setTimeout(() => { cleanup = initSky(canvas, reduced); }, 300);
     return () => {
-      stop();
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onResize);
-      document.removeEventListener("visibilitychange", onVisibility);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      if (hasIdle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+      cleanup();
     };
   }, [reduced]);
 
@@ -159,7 +176,7 @@ export function Starfield() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+        className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-0 transition-opacity duration-[1600ms]"
       />
       {!reduced && <span aria-hidden="true" className="shooting-star pointer-events-none fixed -z-10" />}
     </>

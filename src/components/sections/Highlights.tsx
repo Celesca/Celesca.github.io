@@ -17,23 +17,23 @@ export function Highlights() {
     <section id="highlights" aria-labelledby="highlights-title" className="px-5 py-12 sm:px-8 md:py-16">
       <div className="mx-auto max-w-6xl">
         <h2 id="highlights-title" className="sr-only">Highlights</h2>
-        <dl className="grid border-y border-line md:grid-cols-4">
+        <ul className="grid border-y border-line md:grid-cols-4">
           {rows.map((r) => (
-            <div key={r.label} className="flex flex-col gap-3 border-line py-8 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-t-0">
+            <li key={r.label} className="flex flex-col gap-3 border-line py-8 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0 [&:not(:first-child)]:border-t md:[&:not(:first-child)]:border-t-0">
               <span className="num flex items-center gap-2 text-xs text-dim">
                 <MagStar size={r.gold ? 12 : 9} gold={r.gold} /> mag {r.mag}
               </span>
-              <dt className="order-2 text-sm text-lavender">{r.detail}</dt>
-              <dd className="order-1 font-display text-2xl font-medium text-star">
+              <p className="order-2 text-sm text-lavender">{r.detail}</p>
+              <p className="order-1 font-display text-2xl font-medium text-star">
                 {r.value === null ? <span className="text-gold">{r.label}</span> : (
                   <>
                     <CountUp value={r.value} className="num text-4xl font-medium" /> {r.label}
                   </>
                 )}
-              </dd>
-            </div>
+              </p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ScrollTrigger } from "@/components/motion/gsap";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { Section } from "@/components/ui/Section";
 import { formatRange, sortRolesDesc } from "@/data/derive";
@@ -23,24 +22,28 @@ export function Experience() {
   const tab = TABS[active];
   const roles = sortRolesDesc(experience.filter((r) => tab.kinds.includes(r.kind)));
 
-  // Meridian: each entry's star ignites as it crosses the middle of the viewport.
+  // Meridian: each entry's star ignites as it crosses the middle band of the viewport, and stays lit.
   useEffect(() => {
     const items = listRef.current?.querySelectorAll<HTMLElement>("[data-entry]");
     if (!items) return;
-    if (reduced) {
+    if (reduced || typeof IntersectionObserver === "undefined") {
       items.forEach((el) => el.classList.add("is-lit"));
       return;
     }
-    const triggers = Array.from(items, (el) =>
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 55%",
-        end: "bottom 45%",
-        onToggle: (self) => el.classList.toggle("is-lit", self.isActive || self.progress === 1),
-        onLeave: () => el.classList.add("is-lit"),
-      }),
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const passed = e.boundingClientRect.top < 0;
+          if (e.isIntersecting || passed) {
+            e.target.classList.add("is-lit");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
     );
-    return () => triggers.forEach((t) => t.kill());
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, [active, reduced]);
 
   const onKey = (e: React.KeyboardEvent) => {
