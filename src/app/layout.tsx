@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk, IBM_Plex_Sans_Thai, JetBrains_Mono, Unbounded } from "next/font/google";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Starfield } from "@/components/motion/Starfield";
+import { Nav } from "@/components/Nav";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -30,8 +31,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${unbounded.variable} ${hanken.variable} ${jetbrains.variable} ${plexThai.variable} antialiased`}
     >
       <body>
+        <div aria-hidden="true" className="sky" />
         <Starfield />
-        <MotionProvider>{children}</MotionProvider>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-star focus:px-4 focus:py-2 focus:text-sky-950">
+          Skip to content
+        </a>
+        <Nav />
+        <MotionProvider>
+          <div id="main">{children}</div>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,7 +1,26 @@
+import { Awards } from "@/components/sections/Awards";
+import { BlogTeaser } from "@/components/sections/BlogTeaser";
+import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
+import { Hero } from "@/components/sections/Hero";
+import { Highlights } from "@/components/sections/Highlights";
+import { Projects } from "@/components/sections/Projects";
+import { Research } from "@/components/sections/Research";
+import { Speaking } from "@/components/sections/Speaking";
+import { getAllPosts } from "@/lib/posts";
+
 export default function Home() {
   return (
-    <main className="grid min-h-[300vh] place-items-start p-10">
-      <h1 className="text-5xl">Sawit Koseeyaumporn</h1>
+    <main>
+      <Hero />
+      <Highlights />
+      <Experience />
+      <Projects />
+      <Research />
+      <Speaking />
+      <Awards />
+      <BlogTeaser posts={getAllPosts()} />
+      <Contact />
     </main>
   );
 }
