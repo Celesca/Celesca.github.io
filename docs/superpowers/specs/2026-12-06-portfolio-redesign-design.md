@@ -142,6 +142,10 @@ Nav: minimal sticky top bar with section links + Blog; becomes compact on scroll
 - Public email shown on site = the one already public in the GitHub profile README.
 - Count "20+ wins" is computed from `awards.ts` at build, not hard-coded.
 
-## 9. Open inputs from Folk
-1. **Role descriptions** — the README has titles and dates only. Recruiters need 1–2 lines of impact per role. Source: LinkedIn PDF export / paste, or Claude drafts from repo evidence for Folk to correct.
-2. **Resume PDF + photo** — is there a current resume PDF, and which photo (old repo has `image/Sawit.jpg`, `image/Sawit2.jpg`)?
+## 9. Inputs from Folk (resolved 2026-12-06)
+1. **Role descriptions** — source is the LinkedIn export `Profile.pdf` (repo root). It is the primary source for experience/education; the GitHub README fills gaps (e.g. Borntodev Tech Consultant Mar–Jul 2026, startup roles, competitions, talks). Where both list a role, LinkedIn wording/dates win.
+   - Extra roles from LinkedIn to include: SCB UX/UI Designer (Feb–Apr 2025), CP ALL AI Software Engineer – CAI Camp Gen 7 (Aug–Oct 2024), KMUTT TA CPE231 Algorithms (Jan–May 2025) & CPE112 Data Structures (Aug–Dec 2024), BorntoDev Dev Init #1 Front-end (Sep 2023–Jan 2024) & #2 Back-end (Mar–Jun 2024), AIAT Super AI SS5 Levels 1–3 (Jan–Oct 2025), DeepCapital Junior Developer (Aug 2025–Mar 2026), SCB Tech Hub AI Engineer PT (Nov 2025–Jan 2026).
+   - Education: KMUTT M.Eng/M.Sc Computer Engineering (Int'l, Jul 2026–Jun 2028); KMUTT B.Eng CPE (May 2022–May 2026); Wat Suthiwararam School, Math–Science Gifted (2016–2021).
+   - Headline: "Professional, AI Engineer at SCB | Gold Medalist Super AI Engineer Season 5 | Royal Award Student | Ex-SCG | CPE KMUTT 36".
+2. **Photos** — placeholders for now, using old-site images (`Sawit.jpg`, `Sawit2.jpg`, event photos). All images referenced via `src/data` paths under `public/images/` so Folk can swap files without code changes.
+3. **Resume** — *Claude's call:* `Profile.pdf` moves to `public/resume.pdf` as the resume until Folk supplies a designed one.
