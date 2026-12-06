@@ -23,8 +23,14 @@
 }
 
 @layer base {
+  /* CSS sky lives on <html> so the fixed starfield canvas (z -10) paints above it. */
   html {
     background-color: var(--color-sky-950);
+    background:
+      radial-gradient(120% 70% at 85% -10%, rgb(106 61 240 / 0.35), transparent 60%),
+      radial-gradient(90% 60% at 0% 110%, rgb(180 60 170 / 0.18), transparent 60%),
+      linear-gradient(180deg, var(--color-sky-950) 0%, #0e0724 55%, #160b33 100%);
+    background-attachment: fixed;
     color: var(--color-star);
     color-scheme: dark;
     scrollbar-color: var(--color-nebula-700) var(--color-sky-950);
@@ -35,12 +41,6 @@
     min-height: 100dvh;
     font-family: var(--font-sans);
     line-height: 1.6;
-    /* CSS sky beneath the WebGL starfield: correct before (or without) JS. */
-    background:
-      radial-gradient(120% 70% at 85% -10%, rgb(106 61 240 / 0.35), transparent 60%),
-      radial-gradient(90% 60% at 0% 110%, rgb(180 60 170 / 0.18), transparent 60%),
-      linear-gradient(180deg, var(--color-sky-950) 0%, #0e0724 55%, #160b33 100%);
-    background-attachment: fixed;
     font-kerning: normal;
   }
 
@@ -77,6 +77,23 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
+}
+
+/* One shooting star crosses the upper sky every ~11s. */
+.shooting-star {
+  top: 12vh;
+  left: 70vw;
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(243 238 255 / 0.9), transparent);
+  transform: rotate(-18deg) translateX(0);
+  opacity: 0;
+  animation: shoot 11s var(--ease-out-expo) 3s infinite;
+}
+@keyframes shoot {
+  0%, 88% { opacity: 0; transform: rotate(-18deg) translateX(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-18deg) translateX(-55vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {

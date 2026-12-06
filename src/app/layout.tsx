@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, IBM_Plex_Sans_Thai, JetBrains_Mono, Unbounded } from "next/font/google";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Starfield } from "@/components/motion/Starfield";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -27,7 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${unbounded.variable} ${hanken.variable} ${jetbrains.variable} ${plexThai.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <Starfield />
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
