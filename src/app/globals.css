@@ -27,8 +27,8 @@
   html {
     background-color: var(--color-sky-950);
     background:
-      radial-gradient(120% 70% at 85% -10%, rgb(106 61 240 / 0.35), transparent 60%),
-      radial-gradient(90% 60% at 0% 110%, rgb(180 60 170 / 0.18), transparent 60%),
+      radial-gradient(120% 70% at 85% -10%, rgb(106 61 240 / 0.5), transparent 62%),
+      radial-gradient(90% 60% at 0% 110%, rgb(180 60 170 / 0.26), transparent 60%),
       linear-gradient(180deg, var(--color-sky-950) 0%, #0e0724 55%, #160b33 100%);
     background-attachment: fixed;
     color: var(--color-star);

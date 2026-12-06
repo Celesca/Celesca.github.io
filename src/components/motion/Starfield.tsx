@@ -60,7 +60,7 @@ function buildStars(count: number) {
   const data = new Float32Array(count * 5);
   for (let i = 0; i < count; i++) {
     const depth = Math.pow(rand(), 2.2); // most stars far away
-    data.set([rand(), rand(), 1.2 + rand() * 2.6, depth, rand()], i * 5);
+    data.set([rand(), rand(), 1.5 + rand() * 3.2, depth, rand()], i * 5);
   }
   return data;
 }
