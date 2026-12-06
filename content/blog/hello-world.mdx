@@ -20,15 +20,16 @@ tags: [nextjs, portfolio, gsap]
 
 ## เขียนบล็อกใหม่ง่ายแค่ไหน
 
-แค่สร้างไฟล์ใหม่ในโฟลเดอร์ `content/blog` แล้ว push ขึ้น GitHub ก็จบ
+แค่สร้างไฟล์ `.mdx` ใหม่ในโฟลเดอร์ `content/blog` (ตั้งชื่อไฟล์เป็นภาษาอังกฤษ เช่น `my-new-post.mdx`) ใส่หัวไฟล์แบบนี้ แล้ว push ขึ้น GitHub ก็จบ
 
-```ts
-// content/blog/my-new-post.mdx
-export const frontmatter = {
-  title: "บทความใหม่ของผม",
-  date: "2026-12-07",
-  tags: ["ai", "thai"],
-};
+```yaml
+# content/blog/my-new-post.mdx
+---
+title: บทความใหม่ของผม
+date: 2026-12-07
+description: สรุปสั้น ๆ ว่าบทความนี้เกี่ยวกับอะไร
+tags: [ai, thai]
+---
 ```
 
 ต่อจากนี้จะมาเขียนเรื่อง AI, การแข่ง Hackathon และประสบการณ์ทำงานให้อ่านกันเรื่อย ๆ นะครับ
