@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Observatory Log — violet night sky. Gold is reserved for medals and wins. */
+@theme {
+  --color-sky-950: #0a0618;
+  --color-sky-900: #120a2a;
+  --color-sky-800: #1b1040;
+  --color-nebula-700: #2b1260;
+  --color-nebula-500: #6a3df0;
+  --color-nebula-300: #9d84ff;
+  --color-star: #f3eeff;
+  --color-lavender: #b9a6ff;
+  --color-dim: #8f82b8;
+  --color-gold: #f4c66b;
+  --color-line: rgb(185 166 255 / 0.16);
+
+  --font-display: var(--font-unbounded), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-hanken), var(--font-plex-thai), ui-sans-serif, sans-serif;
+  --font-thai: var(--font-plex-thai), var(--font-hanken), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background-color: var(--color-sky-950);
+    color: var(--color-star);
+    color-scheme: dark;
+    scrollbar-color: var(--color-nebula-700) var(--color-sky-950);
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    /* CSS sky beneath the WebGL starfield: correct before (or without) JS. */
+    background:
+      radial-gradient(120% 70% at 85% -10%, rgb(106 61 240 / 0.35), transparent 60%),
+      radial-gradient(90% 60% at 0% 110%, rgb(180 60 170 / 0.18), transparent 60%),
+      linear-gradient(180deg, var(--color-sky-950) 0%, #0e0724 55%, #160b33 100%);
+    background-attachment: fixed;
+    font-kerning: normal;
+  }
+
+  ::selection {
+    background: var(--color-nebula-500);
+    color: var(--color-star);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lavender);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  [lang="th"] {
+    font-family: var(--font-thai);
+    letter-spacing: 0;
+    line-height: 1.9;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

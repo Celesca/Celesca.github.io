@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { awardsByYear, countWins, featuredAwards, formatRange, sortRolesDesc } from "@/data/derive";
 import type { Award, Role } from "@/data/types";
 
-const role = (start: Role["start"], end: Role["end"], title = start): Role => ({
+const role = (start: Role["start"], end: Role["end"], title: string = start): Role => ({
   org: "o", title, start, end, summary: "", kind: "work",
 });
 const award = (date: string, rank: Award["rank"], featured = false, title = date): Award => ({
