@@ -1,0 +1,53 @@
+import type { Award } from "./types";
+
+// Source: GitHub profile README "Competition Lists" + honors. featured = home-page highlights (exactly 8).
+export const awards: Award[] = [
+  // 2026
+  { title: "SCB Cooperative Internship Pitching Project", org: "SCB", date: "2026-04-27", rank: "winner" },
+  { title: "PSAT Health Hack 2025", org: "PSAT", date: "2026-04-05", rank: "2nd-runner-up" },
+  { title: "DENSO SmartSafe Hackathon: AI & IoT for Real-Time Factory Safety", org: "DENSO", date: "2026-03-26", rank: "winner", featured: true },
+  { title: "KBTG × Samsung Digital Fraud Hackathon 2026 — Top 7", org: "KBTG × Samsung", date: "2026-02", rank: "finalist" },
+  { title: "I-New Gen Awards 2026", org: "BITEC Bangna", date: "2026-02", rank: "2nd-runner-up" },
+  { title: "Hatch Incubation Gen 10", org: "KMUTT Hatch", date: "2026-01", rank: "participant" },
+  // 2025
+  { title: "Learn Lab Power — Top 10", org: "Alpha+ Sandbox", date: "2025-12", rank: "finalist" },
+  { title: "Vision-Language Model for Smart Manufacturer", org: "CMKL University × AIFT", date: "2025-11-30", rank: "winner", featured: true },
+  { title: "Super AI Engineer Season 5 — Gold Medal (Track 2: AI Engineer, EXP House)", org: "AIAT", date: "2025-10-20", rank: "gold", featured: true },
+  { title: "YES Talent Camp 2025: GenAI for Cane Industry", org: "Mitr Phol Group", date: "2025-10-03", rank: "winner", featured: true },
+  { title: "Best Tourism Idea — ReTourism LAB", org: "Alpha+ Sandbox × TAT", date: "2025-09-10", rank: "winner" },
+  { title: "R2M KMUTT 2025", org: "KMUTT", date: "2025-09", rank: "2nd-runner-up" },
+  { title: "AI Thailand Hackathon 2025", org: "AI Thailand", date: "2025-08-04", rank: "2nd-runner-up", featured: true },
+  { title: "Axtra Mile Hackathon 2025 — Rookie Star", org: "CP Axtra", date: "2025-07", rank: "special" },
+  { title: "SCG EIP × YTP 2025", org: "SCG", date: "2025-07-21", rank: "2nd-runner-up" },
+  { title: "FICS 2025 — Thailand Team Representative (Pakistan)", org: "NUS", date: "2025-07", rank: "winner", featured: true },
+  { title: "BDI Hackathon 2025: AI & Data Innovation for Smart Tourism (Chiang Mai)", org: "BDI", date: "2025-06", rank: "winner", featured: true },
+  { title: "Cognitive Profiling Prediction", org: "Image Matters × Super AI SS5", date: "2025-06", rank: "winner" },
+  { title: "Audio Understanding", org: "SCBX × Super AI SS5", date: "2025-06", rank: "winner" },
+  { title: "Bias Correction GSMaP", org: "HII × Super AI SS5", date: "2025-06", rank: "1st-runner-up" },
+  { title: "Crime Charge Analysis", org: "AXONS × Super AI SS5", date: "2025-05", rank: "1st-runner-up" },
+  { title: "Sales Forecasting", org: "CP Axtra × Super AI SS5", date: "2025-05", rank: "honorable" },
+  { title: "SCG EIP × YTP 2025 Hell Day", org: "SCG", date: "2025-04-27", rank: "1st-runner-up" },
+  { title: "Bookathon at the 53rd Thai National Book Fair", org: "Thai National Book Fair", date: "2025-04", rank: "2nd-runner-up" },
+  { title: "Hatch Incubation Gen 9 — Top 10", org: "KMUTT Hatch", date: "2025-03", rank: "finalist" },
+  { title: "Learn Lab Hackathon 2025 — Top 40", org: "Learn Lab", date: "2025-02", rank: "finalist" },
+  { title: "Chula LegalTech SS6", org: "Chulalongkorn University", date: "2025-01", rank: "participant" },
+  { title: "KMUTT Academic Excellence — Silver Medal (3 consecutive years)", org: "KMUTT", date: "2025", rank: "special" },
+  { title: "Saed Luang Ruangrung Scholarship — Creativity & Innovation", org: "KMUTT", date: "2025", rank: "special" },
+  { title: "Honorary Award — Outstanding Contributor, Computer Engineering", org: "KMUTT", date: "2025", rank: "special" },
+  // 2024
+  { title: "KMUTT Startup Playground", org: "KMUTT", date: "2024-11-17", rank: "1st-runner-up" },
+  { title: "Siriraj × MIT Hacking Medicine 2024 — Aging in Place", org: "Siriraj × MIT", date: "2024-11-03", rank: "participant" },
+  { title: "Creative AI Camp Gen 7", org: "CP ALL", date: "2024-10-26", rank: "1st-runner-up", featured: true },
+  { title: "OIC InsurTech Hackathon 2024 — Top 15", org: "OIC", date: "2024-10-27", rank: "finalist" },
+  { title: "Thailand Cyber Top Talent 2024 — Senior Track", org: "NCSA", date: "2024-10", rank: "participant" },
+  { title: "Global Startup Hackathon", org: "Reactor School × KMUTT Hatch", date: "2024-09-07", rank: "participant" },
+  { title: "SCGJWD Next Gen Logistics 2024 (2nd Gen)", org: "SCGJWD", date: "2024-07-21", rank: "1st-runner-up" },
+  { title: "ABU Robocon Thailand 2024", org: "ABU Robocon", date: "2024-07-07", rank: "2nd-runner-up" },
+  { title: "AI Cooking — AI Thailand Hackathon 2024, Top 15", org: "AI Thailand", date: "2024-06-19", rank: "finalist" },
+  { title: "Makathon Next Gen", org: "Makathon", date: "2024-06-21", rank: "finalist" },
+  { title: "TPA PLC Competition 2024", org: "TPA", date: "2024-06-10", rank: "finalist" },
+  { title: "KMUTT Academic Excellence — Bronze Medal", org: "KMUTT", date: "2024", rank: "special" },
+  // 2023 and earlier
+  { title: "Adabrains Game Jam 2023", org: "Adabrains", date: "2023-10-15", rank: "winner" },
+  { title: "Thong Thon Game Design Camp", org: "Thong Thon", date: "2022-08-22", rank: "1st-runner-up" },
+];
